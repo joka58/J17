@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Priručnik za upravljanje motorima</title>
+<meta name="claude:search" content="Ilustrirani priručnik za elektrotehničare o upravljanju trofaznim asinkronim motorima: sklopnik, termički relej, samodržanje, priključna kutija zvijezda i trokut, promjena smjera vrtnje i zvijezda-trokut pokretanje. Svaka stranica ima crtež uređaja, strujnu shemu, korake spajanja i savjete. Izgleda kao tiskani tehnički priručnik s numeriranim panelima, a završava tablicom kvarova.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday technical: a workshop handbook for electricians, clear and practical
+   IDEA the printed pages of a motor-control handbook, numbered panels, warning strip and page number at the foot
+   PICTURE on every page a drawn device or a circuit diagram in IEC symbols, wires in real phase colours
+   COLOUR white paper, near-black ink, safety orange accent, panel tints blue / green / orange; brown-black-grey phase wires
+   TYPE Barlow Condensed 700 for titles (equipment-label lettering) + Barlow for text
+   LAYOUT cover band with chapter links, then one page card per chapter: 2x2 panels on laptop, stacked on phone */
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#0f1113);--paper:light-dark(#ffffff,#181b1e);--ink:light-dark(#16181b,#eceef0);--mute:light-dark(#555b62,#a6adb5);
+--line:light-dark(#d3d6da,#30353b);--or:#f26b1d;--or-t:light-dark(#fdeee3,#2c1d13);--or-b:light-dark(#f5c4a3,#5a3720);
+--bl:#1f5fa8;--bl2:light-dark(#1f5fa8,#6aa5e6);--bl-t:light-dark(#edf2f8,#152030);--bl-b:light-dark(#c9d6e6,#2a3b52);
+--gr:#2e9d4f;--gr-t:light-dark(#ecf7ef,#13241a);--gr-b:light-dark(#bfe2c9,#2a4a33);
+--body:light-dark(#dcdfe3,#3a4048);--body2:light-dark(#c4c9cf,#2c3137);--screw:light-dark(#9ca3ab,#7d858e);
+--brown:light-dark(#7b4a22,#c48a55);--grey:#8e959c;--cu:#c8793a;--warn:light-dark(#fff3e6,#2a1c10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.cover{background:var(--paper);border-bottom:4px solid var(--or);padding:clamp(24px,4vw,48px) 0 20px}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center}
+.cover h1{font-size:clamp(36px,5vw,54px)}
+.cover p{margin:10px 0 0;color:var(--mute);max-width:56ch}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--or);margin-bottom:10px;font-size:15px}
+.brand i{width:10px;height:10px;background:var(--or);border-radius:2px}
+.rules{background:var(--warn);border:1px solid var(--or-b);border-radius:12px;padding:14px 16px}
+.rules h3{font-size:22px;margin-bottom:6px}
+.rules ol{margin:0;padding-left:22px}.rules li{margin:2px 0}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:8px;min-height:40px;display:flex;align-items:center;gap:6px}
+nav a b{color:var(--or)}
+nav a:hover,nav a:focus-visible{background:var(--or-t);outline:none}
+.page{background:var(--paper);border-radius:16px;margin:28px 0;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.ph{padding:22px clamp(16px,3vw,32px) 16px;border-bottom:3px solid var(--or)}
+.ph .brand{justify-content:flex-end;margin:0 0 6px}
+.ph h2{font-size:clamp(32px,4.4vw,48px)}
+.ph p{margin:6px 0 0;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;padding:18px clamp(12px,2.4vw,28px)}
+.pn{border:1.5px solid var(--bl-b);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;background:var(--paper)}
+.pn>h3{display:flex;align-items:center;gap:10px;font-size:23px;padding:10px 14px;background:var(--bl-t);border-bottom:1.5px solid var(--bl-b)}
+.pn .n{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--ink);color:var(--paper);font-size:17px}
+.pn.g{border-color:var(--gr-b)}.pn.g>h3{background:var(--gr-t);border-color:var(--gr-b)}.pn.g .n{background:var(--gr);color:#fff}
+.pn.o{border-color:var(--or-b)}.pn.o>h3{background:var(--or-t);border-color:var(--or-b)}.pn.o .n{background:var(--or);color:#fff}
+.pb{padding:14px 16px;flex:1}
+.pb>p:first-child{margin-top:0}
+.wide{grid-column:1/-1}
+figure{margin:0}
+svg.d{display:block;width:100%;height:auto;max-height:460px;font-family:Barlow,sans-serif;font-size:13px}
+svg.d text{fill:currentColor}
+svg.d .lb{font-weight:700;font-size:14px}
+svg.d .sm{font-size:11px;fill:var(--mute)}
+figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.leg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;margin-top:10px;font-weight:600;font-size:15px}
+.leg span{display:flex;gap:8px;align-items:baseline}
+.m{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--or);color:#fff;font-size:13px;font-weight:700}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.steps li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.steps li>b:first-child{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gr);color:#fff;font-size:14px}
+.card{border:1.5px solid var(--or-b);background:var(--or-t);border-radius:10px;padding:10px 14px;margin-bottom:10px}
+.card:last-child{margin-bottom:0}
+.card b{display:block;color:var(--or);font-family:"Barlow Condensed",sans-serif;font-size:21px;line-height:1.1}
+.card.bl{border-color:var(--bl-b);background:var(--bl-t)}.card.bl b{color:var(--bl2)}
+.warn{display:flex;align-items:stretch;gap:0;margin:0 clamp(12px,2.4vw,28px) 20px;border:1.5px solid var(--or-b);border-radius:10px;overflow:hidden;background:var(--warn)}
+.warn p{margin:0;padding:10px 14px;flex:1}
+.warn p strong{color:var(--or)}
+.warn span{flex:none;display:grid;place-items:center;min-width:64px;background:var(--ink);color:var(--paper);font:700 28px "Barlow Condensed",sans-serif}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.plate{font-family:"Barlow Condensed",sans-serif;background:linear-gradient(#e4e7ea,#c9ced3);color:#1b1e21;border-radius:8px;border:2px solid #9aa1a8;padding:10px 14px;font-size:17px;line-height:1.35;margin:8px 0 12px}
+.plate div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.plate b{font-size:20px}
+.tl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:6px 10px;align-items:center;font-size:15px}
+.tl .tr{position:relative;height:26px;background:color-mix(in srgb,var(--line) 50%,transparent);border-radius:6px}
+.tl .bar{position:absolute;top:0;bottom:0;border-radius:6px;color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.tl .ax{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-family:"Barlow Condensed",sans-serif;font-size:19px;background:var(--or-t)}
+td:first-child{font-weight:700}
+.note{font-size:14px;color:var(--mute)}
+footer{padding:24px 0 40px;color:var(--mute);font-size:14px}
+@media(max-width:760px){.grid,.cover .wrap,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.leg{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:600}}
+</style>
+</head>
+<body>
+<header class="cover">
+  <div class="wrap">
+    <div>
+      <div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+      <h1>Trofazni motor od sklopnika do zvijezda-trokut spoja</h1>
+      <p>Šest stranica za radionicu i ispit: kako izgleda uređaj, gdje su mu stezaljke, kako se crta shema i što provjeriti kad nešto ne radi. Sheme su crtane IEC simbolima, a vodiči u bojama faza (L1 smeđa, L2 crna, L3 siva).</p>
+    </div>
+    <div class="rules">
+      <h3>Pet pravila sigurnosti prije svakog rada</h3>
+      <ol>
+        <li>Isključi napajanje (sve polove).</li>
+        <li>Osiguraj od ponovnog uključenja.</li>
+        <li>Utvrdi beznaponsko stanje ispitivačem.</li>
+        <li>Uzemlji i kratko spoji.</li>
+        <li>Ogradi susjedne dijelove pod naponom.</li>
+      </ol>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Poglavlja"><div class="wrap">
+  <a href="#sklopnik"><b>01</b> Sklopnik</a>
+  <a href="#termicki"><b>02</b> Termički relej</a>
+  <a href="#samodrzanje"><b>03</b> Samodržanje</a>
+  <a href="#prikljucna"><b>04</b> Zvijezda ili trokut</a>
+  <a href="#reverziranje"><b>05</b> Promjena smjera</a>
+  <a href="#zvijezda-trokut"><b>06</b> Y-Δ pokretanje</a>
+  <a href="#kvarovi"><b>07</b> Kvarovi</a>
+</div></nav>
+
+<main class="wrap">
+
+<!-- 01 SKLOPNIK -->
+<section class="page" id="sklopnik">
+  <div class="ph"><div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+    <h2>Sklopnik (kontaktor)</h2><p>Elektromagnetska sklopka koja malim upravljačkim naponom uklapa motor pod punim opterećenjem</p></div>
+  <div class="grid">
+    <div class="pn"><h3><span class="n">1</span>Stezaljke sklopnika K1</h3><div class="pb">
+      <figure><svg class="d" id="f-k1" viewBox="0 0 340 330" role="img" aria-label="Prednja strana sklopnika s glavnim, pomoćnim i stezaljkama svitka"></svg></figure>
+      <div class="leg"><span><i class="m">1</i>1-2, 3-4, 5-6: glavni kontakti</span><span><i class="m">2</i>A1-A2: svitak</span><span><i class="m">3</i>13-14: pomoćni radni</span><span><i class="m">4</i>indikator položaja</span></div>
+    </div></div>
+    <div class="pn g"><h3><span class="n">2</span>Kako radi</h3><div class="pb">
+      <ol class="steps">
+        <li><b>1</b><span>Na A1-A2 dovedeš upravljački napon (npr. 230 V AC ili 24 V DC).</span></li>
+        <li><b>2</b><span>Svitak magnetizira jezgru i privuče kotvu s pokretnim kontaktima.</span></li>
+        <li><b>3</b><span>Glavni kontakti 1-2, 3-4, 5-6 se zatvore: motor dobiva sve tri faze.</span></li>
+        <li><b>4</b><span>Istovremeno pomoćni 13-14 se zatvori, a 21-22 otvori. Njih koristiš za samodržanje i blokade.</span></li>
+        <li><b>5</b><span>Nestane napona na svitku: opruga vrati kotvu i svi kontakti se vrate u mirni položaj.</span></li>
+      </ol>
+    </div></div>
+    <div class="pn"><h3><span class="n">3</span>Simbol u shemi</h3><div class="pb">
+      <figure><svg class="d" id="f-k1s" viewBox="0 0 340 130" role="img" aria-label="Simbol sklopnika: svitak, tri glavna radna kontakta, pomoćni radni i mirni kontakt"></svg>
+      <figcaption>Crtkana linija znači da sve kontakte pokreće isti svitak. Svi se crtaju u mirnom stanju, bez napona.</figcaption></figure>
+    </div></div>
+    <div class="pn o"><h3><span class="n">4</span>Kako odabrati</h3><div class="pb">
+      <div class="card"><b>Kategorija AC-3</b>Za kavezne motore: uklapanje pri zaletu, isklapanje u radu. Ie sklopnika mora biti jednak ili veći od In motora.</div>
+      <div class="card"><b>Napon svitka</b>Piše na svitku ili bočnoj naljepnici (npr. 230 V 50 Hz). Mora odgovarati upravljačkom krugu, ne mreži motora.</div>
+      <div class="card"><b>Pomoćni kontakti</b>Ugrađeni 13-14 ili 21-22, a dodatni blok se natakne s prednje ili bočne strane.</div>
+    </div></div>
+  </div>
+  <div class="warn"><p><strong>Upozorenje:</strong> svitak od 24 V spojen na 230 V pregori za nekoliko sekundi. Svitak od 230 V na 24 V neće ni privući.</p><span>01</span></div>
+</section>
+
+<!-- 02 TERMICKI -->
+<section class="page" id="termicki">
+  <div class="ph"><div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+    <h2>Termički relej (bimetal)</h2><p>Montira se ispod sklopnika i štiti motor od preopterećenja i ispada faze</p></div>
+  <div class="grid">
+    <div class="pn"><h3><span class="n">1</span>Sklopnik K1 s relejem F2</h3><div class="pb">
+      <figure><svg class="d" id="f-f2" viewBox="0 0 340 300" role="img" aria-label="Termički relej utaknut ispod sklopnika, s brojčanikom, tipkom za reset i pomoćnim kontaktima"></svg></figure>
+      <div class="leg"><span><i class="m">1</i>podešavanje struje</span><span><i class="m">2</i>tipka za reset</span><span><i class="m">3</i>95-96: mirni kontakt</span><span><i class="m">4</i>97-98: radni kontakt</span></div>
+    </div></div>
+    <div class="pn g"><h3><span class="n">2</span>Kako ga podesiti</h3><div class="pb">
+      <ol class="steps">
+        <li><b>1</b><span>Pročitaj nazivnu struju In s natpisne pločice za napon kojim motor stvarno radi.</span></li>
+        <li><b>2</b><span>Okreni brojčanik točno na In. Ne više, ni "za svaki slučaj".</span></li>
+        <li><b>3</b><span>Klasa 10: pri 7,2 × postavljene struje isklopi za najviše 10 s. Za teške zalete (ventilatori, mlinovi) uzmi klasu 20.</span></li>
+        <li><b>4</b><span>Spoji 95-96 u seriju sa svitkom K1, a 97-98 na signalnu lampicu kvara.</span></li>
+        <li><b>5</b><span>Odaberi ručni reset (H) ako motor ne smije sam krenuti nakon hlađenja.</span></li>
+      </ol>
+    </div></div>
+    <div class="pn"><h3><span class="n">3</span>95-96 i 97-98 u krugu</h3><div class="pb">
+      <figure><svg class="d" id="f-f2s" viewBox="0 0 300 300" role="img" aria-label="Kad F2 proradi, 95-96 otvori krug svitka K1, a 97-98 upali lampicu H1"></svg>
+      <figcaption>F2 proradi: 95-96 se otvori, K1 izgubi napon i motor stane. 97-98 se zatvori i H1 javi kvar.</figcaption></figure>
+    </div></div>
+    <div class="pn o"><h3><span class="n">4</span>Kad isklopi</h3><div class="pb">
+      <div class="card"><b>Preopterećenje</b>Motor dulje vrijeme vuče više od In: zaglavljen pogon, istrošeni ležajevi, preveliki teret.</div>
+      <div class="card"><b>Ispad faze</b>Pregori jedan osigurač, struja u preostale dvije faze naraste i relej isklopi.</div>
+      <div class="card"><b>Prenisko podešeno</b>Brojčanik je ispod In s pločice: isklapa bez stvarnog razloga.</div>
+      <div class="card bl"><b>Nakon isklapanja</b>Nađi uzrok, pričekaj da se bimetal ohladi (par minuta), pa pritisni reset.</div>
+    </div></div>
+  </div>
+  <div class="warn"><p><strong>Važno:</strong> termički relej ne štiti od kratkog spoja. Ispred njega uvijek moraju biti osigurači ili motorska zaštitna sklopka.</p><span>02</span></div>
+</section>
+
+<!-- 03 SAMODRZANJE -->
+<section class="page" id="samodrzanje">
+  <div class="ph"><div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+    <h2>Direktno uključenje sa samodržanjem</h2><p>Najčešći spoj u praksi: tipkalo START, tipkalo STOP i sklopnik koji sam sebe drži</p></div>
+  <div class="grid">
+    <div class="pn"><h3><span class="n">1</span>Glavni (energetski) krug</h3><div class="pb">
+      <figure><svg class="d" id="f-dol" viewBox="0 0 260 360" role="img" aria-label="Glavni krug: L1 L2 L3, osigurači Q1, sklopnik K1, termički relej F2 i motor M1"></svg>
+      <figcaption>Struja motora teče kroz Q1, glavne kontakte K1 i grijače F2.</figcaption></figure>
+    </div></div>
+    <div class="pn"><h3><span class="n">2</span>Upravljački krug</h3><div class="pb">
+      <figure><svg class="d" id="f-sd" viewBox="0 0 300 360" role="img" aria-label="Upravljački krug: F3, F2 95-96, S1 stop, S2 start paralelno s K1 13-14, svitak K1"></svg>
+      <figcaption>K1 13-14 spojen paralelno sa S2 je kontakt samodržanja.</figcaption></figure>
+    </div></div>
+    <div class="pn g"><h3><span class="n">3</span>Što se događa redom</h3><div class="pb">
+      <ol class="steps">
+        <li><b>1</b><span>Pritisneš S2 (START, 13-14): struja teče kroz F3, 95-96, S1 i S2 do svitka K1.</span></li>
+        <li><b>2</b><span>K1 privuče: glavni kontakti pokreću motor, a pomoćni K1 13-14 se zatvori.</span></li>
+        <li><b>3</b><span>Pustiš S2: svitak sada dobiva struju preko K1 13-14. To je samodržanje.</span></li>
+        <li><b>4</b><span>Pritisneš S1 (STOP, 11-12): krug se prekine, K1 otpusti, 13-14 se otvori i motor stane.</span></li>
+        <li><b>5</b><span>Nestanak mreže djeluje kao STOP: kad se napon vrati, motor ne krene sam.</span></li>
+      </ol>
+    </div></div>
+    <div class="pn o"><h3><span class="n">4</span>Česte greške</h3><div class="pb">
+      <div class="card"><b>Motor radi samo dok držiš START</b>K1 13-14 nije spojen ili je spojen u seriju umjesto paralelno sa S2.</div>
+      <div class="card"><b>STOP ne zaustavlja</b>Za STOP je uzet radni kontakt 13-14. STOP je uvijek mirni kontakt 11-12 (crveno tipkalo).</div>
+      <div class="card"><b>Pregori F3 čim uključiš</b>Svitak ili lampica spojeni bez prekidača između L1 i N, ili je samodržanje spojeno na N.</div>
+    </div></div>
+  </div>
+  <div class="warn"><p><strong>Pravilo:</strong> sve što isključuje (STOP, 95-96, blokade) ide u seriju. Sve što uključuje (START, samodržanje) ide paralelno.</p><span>03</span></div>
+</section>
+
+<!-- 04 PRIKLJUCNA KUTIJA -->
+<section class="page" id="prikljucna">
+  <div class="ph"><div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+    <h2>Priključna kutija: zvijezda ili trokut</h2><p>Kako postaviti mostove i kako ti natpisna pločica pokazuje pravi spoj</p></div>
+  <div class="grid">
+    <div class="pn"><h3><span class="n">1</span>Spoj u zvijezdu (Y)</h3><div class="pb">
+      <figure><svg class="d" id="f-y" viewBox="0 0 300 250" role="img" aria-label="Priključna kutija u spoju zvijezda: jedan vodoravni most spaja W2, U2 i V2"></svg>
+      <figcaption>Jedan most preko gornjeg reda W2-U2-V2 čini zvjezdište. Svaki namot dobiva 230 V.</figcaption></figure>
+    </div></div>
+    <div class="pn"><h3><span class="n">2</span>Spoj u trokut (Δ)</h3><div class="pb">
+      <figure><svg class="d" id="f-d" viewBox="0 0 300 250" role="img" aria-label="Priključna kutija u spoju trokut: tri okomita mosta U1-W2, V1-U2, W1-V2"></svg>
+      <figcaption>Tri okomita mosta: U1-W2, V1-U2, W1-V2. Svaki namot dobiva punih 400 V.</figcaption></figure>
+    </div></div>
+    <div class="pn g"><h3><span class="n">3</span>Čitanje natpisne pločice</h3><div class="pb">
+      <div class="plate">
+        <div><b>3~ Mot.</b><span>7,5 kW · 1450 min⁻¹</span></div>
+        <div><span>Δ / Y &nbsp;400 / 690 V</span><span>14,8 / 8,6 A</span></div>
+        <div><span>cos φ 0,82 · 50 Hz</span><span>IP55 · Iso F</span></div>
+      </div>
+      <p class="note">Primjer pločice za ilustraciju.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Manji napon na pločici je napon jednog namota.</span></li>
+        <li><b>2</b><span>Mreža jednaka manjem naponu: spoji u trokut. Mreža jednaka većem: spoji u zvijezdu.</span></li>
+        <li><b>3</b><span>Na mreži 400 V: motor 230/400 V ide u Y, motor 400/690 V ide u Δ i može se pokretati zvijezda-trokut.</span></li>
+      </ol>
+    </div></div>
+    <div class="pn o"><h3><span class="n">4</span>Kad je spoj kriv</h3><div class="pb">
+      <div class="card"><b>Trokut umjesto zvijezde</b>Namot dobije √3 puta veći napon: velika struja, motor se pregrije i izgori za nekoliko minuta.</div>
+      <div class="card"><b>Zvijezda umjesto trokuta</b>Motor dobije samo trećinu momenta. Prazan se vrti, a pod teretom usporava i preopterećuje se.</div>
+      <div class="card bl"><b>Krivi smjer vrtnje</b>Zamijeni bilo koje dvije faze na dovodu (npr. L1 i L3). Mostove ne diraj.</div>
+    </div></div>
+  </div>
+  <div class="warn"><p><strong>Upozorenje:</strong> kod zvijezda-trokut pokretanja mostove u kutiji skini. Spoj rade sklopnici, a u kutiju dolazi šest vodiča.</p><span>04</span></div>
+</section>
+
+<!-- 05 REVERZIRANJE -->
+<section class="page" id="reverziranje">
+  <div class="ph"><div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+    <h2>Promjena smjera vrtnje</h2><p>Dva sklopnika: K1 za desno, K2 za lijevo. K2 zamjenjuje faze L1 i L3</p></div>
+  <div class="grid">
+    <div class="pn"><h3><span class="n">1</span>Glavni krug</h3><div class="pb">
+      <figure><svg class="d" id="f-rp" viewBox="0 0 330 400" role="img" aria-label="Glavni krug promjene smjera: K1 propušta faze redom, K2 zamjenjuje L1 i L3"></svg>
+      <figcaption>Izlaz K2 križa L1 i L3, pa se okretno polje i motor vrte obrnuto.</figcaption></figure>
+    </div></div>
+    <div class="pn"><h3><span class="n">2</span>Upravljački krug s blokadom</h3><div class="pb">
+      <figure><svg class="d" id="f-rc" viewBox="0 0 360 380" role="img" aria-label="Upravljački krug: S0 stop, S1 desno sa samodržanjem K1, S2 lijevo sa samodržanjem K2, mirni kontakti 21-22 kao blokada"></svg>
+      <figcaption>Mirni kontakt K2 21-22 u krugu K1 (i obrnuto) je električna blokada.</figcaption></figure>
+    </div></div>
+    <div class="pn g"><h3><span class="n">3</span>Tri razine blokade</h3><div class="pb">
+      <ol class="steps">
+        <li><b>1</b><span><strong>Električna:</strong> 21-22 drugog sklopnika u seriji sa svitkom. Dok radi K1, svitak K2 ne može dobiti napon.</span></li>
+        <li><b>2</b><span><strong>Mehanička:</strong> poluga između dva sklopnika fizički sprječava da oba privuku.</span></li>
+        <li><b>3</b><span><strong>Tipkalima:</strong> S1 i S2 s mirnim i radnim kontaktom, pa pritisak na "lijevo" prvo prekine "desno".</span></li>
+      </ol>
+    </div></div>
+    <div class="pn o"><h3><span class="n">4</span>Na što paziti</h3><div class="pb">
+      <div class="card"><b>Bez blokade = kratki spoj</b>Ako K1 i K2 privuku zajedno, L1 i L3 se kratko spoje kroz kontakte. Pregore osigurači ili se zavare kontakti.</div>
+      <div class="card"><b>Promjena u punom hodu</b>Za teške pogone prvo STOP, pa tek onda drugi smjer. Kontra-struja je i do dvostruko veća od struje zaleta.</div>
+      <div class="card bl"><b>Jedan F2 za oba smjera</b>Termički relej stavi iza spoja izlaza K1 i K2, prije motora.</div>
+    </div></div>
+  </div>
+  <div class="warn"><p><strong>Provjera:</strong> prije prvog uključenja ručno pritisni kotvu K1 i ohmmetrom provjeri da je K1 21-22 otvoren u krugu K2.</p><span>05</span></div>
+</section>
+
+<!-- 06 ZVIJEZDA-TROKUT -->
+<section class="page" id="zvijezda-trokut">
+  <div class="ph"><div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+    <h2>Zvijezda-trokut pokretanje</h2><p>Motor kreće u zvijezdi s trećinom struje, a nakon zaleta prelazi u trokut</p></div>
+  <div class="grid">
+    <div class="pn"><h3><span class="n">1</span>Glavni krug</h3><div class="pb">
+      <figure><svg class="d" id="f-yd" viewBox="0 0 370 430" role="img" aria-label="Glavni krug zvijezda-trokut: K1 mrežni, K2 zvijezda kratko spaja U2 V2 W2, K3 trokut spaja L1 na W2, L2 na U2, L3 na V2"></svg>
+      <figcaption>K1 + K2 = zvijezda. K1 + K3 = trokut. K2 i K3 nikad zajedno.</figcaption></figure>
+    </div></div>
+    <div class="pn g"><h3><span class="n">2</span>Redoslijed sklopnika</h3><div class="pb">
+      <div class="tl" id="tl"></div>
+      <p class="note">Vremena su tipična. Vremenski relej K4T namjesti tako da motor postigne oko 80 % brzine prije prebacivanja.</p>
+      <ol class="steps">
+        <li><b>1</b><span>START: privuku K2 (zvijezda) pa K1 (mreža). Motor kreće s 1/3 struje i 1/3 momenta.</span></li>
+        <li><b>2</b><span>K4T odbroji vrijeme zaleta, obično 5 do 10 s.</span></li>
+        <li><b>3</b><span>K2 otpusti, kratka pauza od 30 do 50 ms da se ugasi luk, pa privuče K3 (trokut).</span></li>
+      </ol>
+    </div></div>
+    <div class="pn wide o"><h3><span class="n">3</span>Uvjeti i podešavanja</h3><div class="pb">
+      <div class="cols">
+        <div>
+          <div class="card"><b>Samo za motore Δ 400 V</b>Na mreži 400 V pločica mora pisati 400/690 V. Motor 230/400 V u trokutu na 400 V izgorio bi.</div>
+          <div class="card"><b>Lagani zalet</b>Pumpe, ventilatori, strojevi bez tereta. S punim teretom motor u zvijezdi neće se zaletjeti.</div>
+        </div>
+        <div>
+          <div class="card bl"><b>Struja termičkog releja</b>F2 iza K1 vidi faznu struju namota: postavi ga na 0,58 × In (npr. 0,58 × 14,8 A ≈ 8,6 A).</div>
+          <div class="card bl"><b>Blokada K2 i K3</b>21-22 od K3 u krugu K2 i 21-22 od K2 u krugu K3, kao kod promjene smjera.</div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+  <div class="warn"><p><strong>Upozorenje:</strong> ako K3 privuče dok K2 još drži, kroz K2 teče kratki spoj između faza. Pauza i blokada su obavezne.</p><span>06</span></div>
+</section>
+
+<!-- 07 KVAROVI -->
+<section class="page" id="kvarovi">
+  <div class="ph"><div class="brand"><i></i>Priručnik za upravljanje motorima</div>
+    <h2>Traženje kvarova</h2><p>Od simptoma do uzroka: što izmjeriti prvo</p></div>
+  <div style="padding:16px clamp(12px,2.4vw,28px)">
+    <table class="stack">
+      <thead><tr><th>Simptom</th><th>Mogući uzrok</th><th>Što provjeriti</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table>
+  </div>
+  <div class="warn"><p><strong>Redoslijed:</strong> prvo upravljački krug bez glavnog napona (izvadi osigurače Q1), tek onda motor.</p><span>07</span></div>
+</section>
+
+</main>
+<footer><div class="wrap">Priručnik je obrazovni sažetak. Kod stvarnih instalacija vrijede upute proizvođača opreme i važeći propisi.</div></footer>
+
+<script>
+{
+const C={l1:'var(--brown)',l2:'currentColor',l3:'var(--grey)',c:'currentColor',cu:'var(--cu)'};
+const ph=[C.l1,C.l2,C.l3];
+const L=(x1,y1,x2,y2,c,w,d)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||C.c}" stroke-width="${w||2}"${d?' stroke-dasharray="5 4"':''} stroke-linecap="round"/>`;
+const T=(x,y,s,a,cl)=>`<text x="${x}" y="${y}"${a?` text-anchor="${a}"`:''}${cl?` class="${cl}"`:''}>${s}</text>`;
+const D=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="currentColor"/>`;
+const mk=(x,y,n)=>`<circle cx="${x}" cy="${y}" r="10" fill="var(--or)"/><text x="${x}" y="${y+4.5}" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:12px">${n}</text>`;
+/* element h=40, drawn from y to y+40 at x */
+const nums=(x,y,a,b)=>(a?T(x+8,y+11,a,'','sm'):'')+(b?T(x+8,y+38,b,'','sm'):'');
+const name=(x,y,n,side)=>side==='r'?T(x+10,y+26,n,'','lb'):T(x-42,y+26,n,'end','lb');
+function NO(x,y,n,a,b,side,c){return L(x,y,x,y+12,c)+L(x,y+40,x,y+28,c)+L(x,y+28,x-11,y+13,c)+nums(x,y,a,b)+(n?name(x,y,n,side):'');}
+function NC(x,y,n,a,b,side,c){return L(x,y,x,y+12,c)+L(x,y+12,x+9,y+12,c)+L(x,y+40,x,y+28,c)+L(x,y+28,x+12,y+9,c)+nums(x+6,y,a,b)+(n?name(x,y,n,side):'');}
+const pushA=(x,y,mx)=>L(mx,y+20,x-28,y+20,C.c,1.5,1)+`<path d="M${x-25} ${y+13}h-6v14h6" fill="none" stroke="currentColor" stroke-width="2"/>`;
+const thermA=(x,y,mx)=>L(mx,y+20,x-24,y+20,C.c,1.5,1)+`<path d="M${x-24} ${y+20}v-7h-7v14h-7v-7" fill="none" stroke="currentColor" stroke-width="2"/>`;
+function coil(x,y,n,side){return L(x,y,x,y+8)+`<rect x="${x-16}" y="${y+8}" width="32" height="24" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>`+L(x,y+32,x,y+40)+T(x+20,y+12,'A1','','sm')+T(x+20,y+38,'A2','','sm')+(n?(side==='r'?T(x+22,y+26,n,'','lb'):T(x-22,y+26,n,'end','lb')):'');}
+function fuse(x,y,c){return L(x,y,x,y+8,c)+`<rect x="${x-6}" y="${y+8}" width="12" height="24" fill="var(--paper)" stroke="${c||C.c}" stroke-width="2"/>`+L(x,y+8,x,y+32,c,1.5)+L(x,y+32,x,y+40,c);}
+function bim(x,y,c){return L(x,y,x,y+8,c)+`<rect x="${x-8}" y="${y+8}" width="16" height="24" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/><path d="M${x} ${y+8}v6h-4v6h8v6h-4v6" fill="none" stroke="${c||C.c}" stroke-width="2"/>`+L(x,y+32,x,y+40,c);}
+function lamp(x,y,n){return L(x,y,x,y+8)+`<circle cx="${x}" cy="${y+20}" r="12" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>`+L(x-8,y+12,x+8,y+28)+L(x+8,y+12,x-8,y+28)+L(x,y+32,x,y+40)+T(x+18,y+26,n,'','lb');}
+function motor(cx,cy,r,n){return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/>`+T(cx,cy+2,'M','middle','lb')+T(cx,cy+18,'3~','middle')+T(cx+r+8,cy+5,n,'','lb');}
+function pole3(xs,y,fn,lab,dash){let s=xs.map((x,i)=>fn(x,y,ph[i])).join('');if(dash)s+=L(xs[0]-6,y+20,xs[2]-4,y+20,C.c,1.2,1);return s+T(xs[0]-18,y+26,lab,'end','lb');}
+const NOp=(x,y,c)=>L(x,y,x,y+12,c)+L(x,y+40,x,y+28,c)+L(x,y+28,x-11,y+13,c);
+const screw=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r||10}" fill="var(--screw)" stroke="currentColor" stroke-width="1.5"/>`+L(x-r*.55||x-5.5,y+(r||10)*.55,x+(r||10)*.55,y-(r||10)*.55,C.c,2);
+const S=(id,h)=>{const e=document.getElementById(id);if(e)e.innerHTML=h;};
+const sc=(x,y)=>screw(x,y,10);
+
+/* 01 contactor front */
+{let s=`<defs><linearGradient id="gk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--body)"/><stop offset="1" stop-color="var(--body2)"/></linearGradient></defs>`;
+const tx=[95,135,175,225,262];
+[0,1,2].forEach(i=>{s+=L(tx[i],0,tx[i],62,ph[i],4);s+=L(tx[i],268,tx[i],330,ph[i],4);});
+s+=L(225,0,225,62,'var(--bl2)',2.5)+L(262,0,262,62,'#d33',2.5)+L(225,268,225,330,'var(--bl2)',2.5)+L(262,268,262,330,'var(--bl2)',2.5);
+s+=`<rect x="64" y="34" width="232" height="262" rx="12" fill="var(--body2)"/><rect x="58" y="28" width="232" height="262" rx="12" fill="url(#gk)" stroke="currentColor" stroke-width="1.5"/>`;
+s+=`<rect x="78" y="94" width="196" height="132" rx="8" fill="var(--body2)" opacity=".6"/>`;
+tx.forEach(x=>s+=sc(x,60));tx.forEach(x=>s+=sc(x,258));
+['1/L1','3/L2','5/L3','13','A1'].forEach((t,i)=>s+=T(tx[i],88,t,'middle','sm'));
+['2/T1','4/T2','6/T3','14','A2'].forEach((t,i)=>s+=T(tx[i],240,t,'middle','sm'));
+s+=`<rect x="118" y="106" width="100" height="30" rx="5" fill="var(--paper)" stroke="currentColor" stroke-width="1.5"/><rect x="138" y="114" width="40" height="14" rx="2" fill="var(--or)"/>`;
+s+=`<rect x="128" y="152" width="80" height="40" rx="6" fill="var(--paper)" stroke="currentColor" stroke-width="2.5"/>`+T(168,179,'K1','middle','lb');
+s+=T(168,212,'AC-3 · 9 A · 4 kW','middle','sm');
+s+=mk(135,30,1)+mk(300,60,2)+mk(225,30,3)+mk(236,121,4);
+S('f-k1',s);}
+
+/* 01 symbol */
+{let s='';const y=50;
+s+=coil(40,y,'K1','l').replace('>K1<','>K1<');
+s+=L(56,y+20,170,y+20,C.c,1.2,1);
+[110,140,170].forEach((x,i)=>{s+=NOp(x,y,ph[i])+T(x+5,y-6,['1','3','5'][i],'','sm')+T(x+5,y+54,['2','4','6'][i],'','sm');});
+s+=NO(240,y,'','13','14')+NC(300,y,'','21','22');
+s+=L(176,y+20,229,y+20,C.c,1.2,1)+L(240,y+20,296,y+20,C.c,1.2,1);
+s+=T(140,y-22,'glavni','middle','sm')+T(270,y-22,'pomoćni','middle','sm');
+[110,140,170,240,300].forEach(x=>s+='');
+S('f-k1s',s.replace(/A1<\/text>/,'A1</text>'));}
+
+/* 02 relay under contactor */
+{let s=`<defs><linearGradient id="gr2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--body)"/><stop offset="1" stop-color="var(--body2)"/></linearGradient></defs>`;
+s+=`<rect x="58" y="0" width="190" height="78" rx="0" fill="url(#gr2)" stroke="currentColor" stroke-width="1.5"/>`+T(153,30,'K1','middle','lb');
+[95,135,175].forEach(x=>{s+=`<rect x="${x-5}" y="70" width="10" height="26" fill="var(--cu)"/>`+sc(x,58);});
+[95,135,175].forEach((x,i)=>s+=L(x,250,x,300,ph[i],4));
+s+=L(214,250,214,300,'var(--bl2)',2.5)+L(246,250,246,300,'#d33',2.5);
+s+=L(248,112,300,112,'var(--bl2)',2.5);
+s+=`<rect x="64" y="96" width="206" height="168" rx="10" fill="var(--body2)"/><rect x="58" y="90" width="206" height="168" rx="10" fill="url(#gr2)" stroke="currentColor" stroke-width="1.5"/>`;
+s+=`<rect x="70" y="102" width="44" height="26" rx="5" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>`+T(92,121,'F2','middle','lb');
+s+=sc(212,112)+sc(246,112)+T(212,140,'97','middle','sm')+T(246,140,'98','middle','sm');
+s+=`<circle cx="112" cy="172" r="22" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>`+L(112,172,124,154,C.c,3);
+for(let i=0;i<7;i++){const a=(-210+i*40)*Math.PI/180;s+=L(112+Math.cos(a)*16,172+Math.sin(a)*16,112+Math.cos(a)*20,172+Math.sin(a)*20,C.c,1.2);}
+s+=`<circle cx="166" cy="172" r="12" fill="var(--bl)" stroke="currentColor" stroke-width="1.5"/><rect x="190" y="164" width="16" height="16" rx="3" fill="#d33"/>`+T(198,198,'test','middle','sm');
+[95,135,175,214,246].forEach(x=>s+=sc(x,240));
+['2','4','6','95','96'].forEach((t,i)=>s+=T([95,135,175,214,246][i],222,t,'middle','sm'));
+s+=mk(112,210,1)+mk(166,148,2)+mk(290,240,3)+mk(300,138,4);
+s+=L(257,240,280,240,'var(--or)',2)+L(258,112,290,130,'var(--or)',1.5,1);
+S('f-f2',s);}
+
+/* 02 F2 contacts circuit */
+{let s='';const x1=70,x2=210;
+s+=T(x1,14,'L1','middle','lb')+L(x1,20,x1,30)+fuse(x1,30)+T(x1-14,56,'F3','end','lb');
+s+=L(x1,70,x1,90)+D(x1,90)+L(x1,90,x2,90)+L(x2,90,x2,100);
+s+=NC(x1,100,'F2','95','96')+thermA(x1,100,x1+6);
+s+=NO(x2,100,'','97','98');
+s+=L(x1+6,120,x2-6,120,C.c,1.2,1);
+s+=L(x1,140,x1,170)+coil(x1,170,'K1','l');
+s+=L(x2,140,x2,170)+lamp(x2,170,'H1');
+s+=L(x1,210,x1,250)+L(x2,210,x2,250)+L(x1,250,x2,250,'var(--bl2)',2)+D(x1,250)+L(x1,250,x1-30,250,'var(--bl2)',2)+T(x1-36,255,'N','end','lb');
+s+=T(x1+20,232,'motor stoji','','sm')+T(x2+20,232,'kvar','','sm');
+S('f-f2s',s);}
+
+/* 03 power DOL */
+{let s='';const xs=[80,120,160];
+xs.forEach((x,i)=>s+=T(x,14,'L'+(i+1),'middle','lb')+L(x,20,x,40,ph[i]));
+s+=pole3(xs,40,fuse,'Q1');
+xs.forEach((x,i)=>s+=L(x,80,x,110,ph[i]));
+s+=pole3(xs,110,NOp,'K1',1);
+xs.forEach((x,i)=>s+=L(x,150,x,180,ph[i]));
+s+=pole3(xs,180,bim,'F2');
+s+=L(xs[2]+8,200,xs[2]+30,200,C.c,1.2,1)+T(xs[2]+34,204,'→ 95-96','','sm');
+s+=L(80,220,80,250,ph[0])+L(80,250,100,278,ph[0])+L(120,220,120,272,ph[1])+L(160,220,160,250,ph[2])+L(160,250,140,278,ph[2]);
+s+=motor(120,306,34,'M1');
+S('f-dol',s);}
+
+/* 03 control self-hold */
+{let s='';const x=90,x2=190;
+s+=T(x,14,'L1','middle','lb')+L(x,20,x,24)+fuse(x,24)+T(x-14,50,'F3','end','lb');
+s+=NC(x,64,'F2','95','96')+thermA(x,64,x+6);
+s+=NC(x,104,'S1','11','12')+pushA(x,104,x+6);
+s+=L(x,144,x,154)+D(x,154)+L(x,154,x2,154)+L(x2,154,x2,160)+L(x,154,x,160);
+s+=NO(x,160,'S2','13','14')+pushA(x,160,x-6);
+s+=NO(x2,160,'K1','13','14','r');
+s+=L(x,200,x,210)+L(x2,200,x2,210)+L(x,210,x2,210)+D(x,210);
+s+=L(x,210,x,240)+coil(x,240,'K1','l');
+s+=L(x,280,x,310,'var(--bl2)')+L(x-30,310,x+30,310,'var(--bl2)',2)+T(x+38,315,'N','','lb');
+s+=T(x2-10,236,'samodržanje','middle','sm');
+S('f-sd',s);}
+
+/* 04 terminal boxes */
+function box(id,star){let s='';const xs=[80,150,220];
+xs.forEach((x,i)=>s+=L(x,150,x,236,ph[i],4)+T(x,248,'L'+(i+1),'middle','sm'));
+s+=`<rect x="26" y="18" width="248" height="168" rx="14" fill="var(--body2)" stroke="currentColor" stroke-width="1.5"/><rect x="40" y="32" width="220" height="140" rx="8" fill="var(--body)"/>`;
+if(star)s+=`<rect x="64" y="60" width="172" height="20" rx="4" fill="var(--cu)" stroke="currentColor" stroke-width="1"/>`;
+else xs.forEach(x=>s+=`<rect x="${x-10}" y="62" width="20" height="94" rx="4" fill="var(--cu)" stroke="currentColor" stroke-width="1"/>`);
+xs.forEach(x=>s+=sc(x,70)+sc(x,148));
+['W2','U2','V2'].forEach((t,i)=>s+=T(xs[i]+(star?0:18),star?52:74,t,star?'middle':'','lb'));
+['U1','V1','W1'].forEach((t,i)=>s+=T(xs[i]+(star?0:18),star?122:152,t,star?'middle':'','lb'));
+s+=T(250,166,star?'Y':'Δ','end','lb');
+S(id,s);}
+box('f-y',1);box('f-d',0);
+
+/* 05 reversing power */
+{let s='';const a=[50,80,110],b=[190,220,250];
+a.forEach((x,i)=>s+=T(x,14,'L'+(i+1),'middle','lb')+L(x,20,x,40,ph[i]));
+s+=pole3(a,40,fuse,'Q1');
+a.forEach((x,i)=>{const ty=96+i*8;s+=L(x,80,x,130,ph[i])+D(x,ty)+L(x,ty,b[i],ty,ph[i])+L(b[i],ty,b[i],130,ph[i]);});
+s+=pole3(a,130,NOp,'K1',1);
+s+=b.map((x,i)=>NOp(x,130,ph[i])).join('')+L(b[0]-6,150,b[2]-4,150,C.c,1.2,1)+T(b[2]+14,156,'K2','','lb');
+a.forEach((x,i)=>s+=L(x,170,x,240,ph[i]));
+[[2,0,196],[1,1,206],[0,2,216]].forEach(([from,to,y])=>{s+=L(b[from],170,b[from],y,ph[from])+L(b[from],y,a[to],y,ph[from])+D(a[to],y);});
+s+=T(b[2]+8,214,'L1↔L3','','sm');
+s+=pole3(a,240,bim,'F2');
+s+=L(50,280,50,300,ph[0])+L(50,300,62,322,ph[0])+L(80,280,80,316,ph[1])+L(110,280,110,300,ph[2])+L(110,300,98,322,ph[2]);
+s+=motor(80,348,32,'M1');
+S('f-rp',s);}
+
+/* 05 reversing control */
+{let s='';const x=70,xa=150,xb=240,xc=320;
+s+=T(x,14,'L1','middle','lb')+L(x,20,x,24)+fuse(x,24)+T(x-14,50,'F3','end','lb');
+s+=NC(x,64,'F2','95','96')+thermA(x,64,x+6);
+s+=NC(x,104,'S0','11','12')+pushA(x,104,x+6);
+s+=L(x,144,x,152)+D(x,152)+L(x,152,xc,152)+D(xa,152)+D(xb,152)+[x,xa,xb,xc].map(v=>L(v,152,v,158)).join('');
+s+=NO(x,158,'S1','13','14')+pushA(x,158,x-6);
+s+=NO(xa,158,'K1','13','14','r');
+s+=NO(xb,158,'S2','13','14')+pushA(xb,158,xb-6);
+s+=NO(xc,158,'K2','','','r').replace('','')+T(xc+8,169,'13','','sm')+T(xc+8,196,'14','','sm');
+s+=L(x,198,x,206)+L(xa,198,xa,206)+L(x,206,xa,206)+D(x,206);
+s+=L(xb,198,xb,206)+L(xc,198,xc,206)+L(xb,206,xc,206)+D(xb,206);
+s+=L(x,206,x,214)+NC(x,214,'K2','21','22')+L(xb,206,xb,214)+NC(xb,214,'K1','21','22');
+s+=L(x,254,x,266)+coil(x,266,'K1','l')+L(xb,254,xb,266)+coil(xb,266,'K2','l');
+s+=L(x,306,x,330,'var(--bl2)')+L(xb,306,xb,330,'var(--bl2)')+L(x-20,330,xb+20,330,'var(--bl2)')+D(x,330)+D(xb,330)+T(xb+28,335,'N','','lb');
+s+=T(x+30,360,'desno','middle','sm')+T(xb+30,360,'lijevo','middle','sm');
+S('f-rc',s);}
+
+/* 06 star-delta power */
+{let s='';const a=[50,95,140],k=[240,280,320];
+a.forEach((x,i)=>s+=T(x,14,'L'+(i+1),'middle','lb')+L(x,20,x,40,ph[i]));
+s+=pole3(a,40,fuse,'Q1');
+a.forEach((x,i)=>{const ty=100+i*10;s+=L(x,80,x,140,ph[i])+D(x,ty)+L(x,ty,k[i],ty,ph[i])+L(k[i],ty,k[i],140,ph[i]);});
+s+=pole3(a,140,NOp,'K1',1);
+s+=k.map((x,i)=>NOp(x,140,ph[i])).join('')+L(k[0]-6,160,k[2]-4,160,C.c,1.2,1)+T(k[2]+10,186,'K3 Δ','end','lb');
+a.forEach((x,i)=>s+=L(x,180,x,196,ph[i]));
+s+=pole3(a,196,bim,'F2');
+a.forEach((x,i)=>s+=L(x,236,x,256,ph[i]));
+s+=`<rect x="22" y="250" width="148" height="80" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"/>`+T(166,244,'M1','end','lb');
+a.forEach((x,i)=>{s+=`<rect x="${x-7}" y="264" width="14" height="44" rx="3" fill="var(--paper)" stroke="currentColor" stroke-width="2"/>`+T(x+10,274,['U1','V1','W1'][i],'','sm')+T(x+10,306,['U2','V2','W2'][i],'','sm')+L(x,256,x,264)+L(x,308,x,360);});
+/* K3 outputs: L1->W2, L2->U2, L3->V2 */
+[[0,2,326],[2,1,336],[1,0,346]].forEach(([fr,to,y])=>{s+=L(k[fr],180,k[fr],y,ph[fr])+L(k[fr],y,a[to],y,ph[fr])+D(a[to],y);});
+s+=a.map(x=>NOp(x,360)).join('')+L(a[0]-6,380,a[2]-4,380,C.c,1.2,1)+T(a[2]+16,386,'K2 Y','','lb');
+s+=L(a[0],400,a[2],400,C.c,2.5)+D(a[1],400)+T(a[1],420,'zvjezdište','middle','sm');
+S('f-yd',s);}
+
+/* 06 timeline */
+{const rows=[['K1 mreža',0,100,'var(--ink)','uključen cijelo vrijeme'],['K2 zvijezda',0,58,'var(--gr)','zalet u Y'],['K3 trokut',62,100,'var(--or)','rad u Δ']];
+let h=rows.map(r=>`<span>${r[0]}</span><div class="tr"><div class="bar" style="left:${r[1]}%;width:${r[2]-r[1]}%;background:${r[3]};${r[3]==='var(--ink)'?'color:var(--paper)':''}">${r[4]}</div></div>`).join('');
+h+=`<span></span><div class="ax"><span>START</span><span>≈ 5–10 s · pauza 30–50 ms</span><span>rad</span></div>`;
+S('tl',h);}
+
+/* 07 faults */
+{const f=[
+['Sklopnik ne privlači','Nema upravljačkog napona, pregorio F3, otvoren 95-96 ili S1, svitak za drugi napon','Mjeri napon na A1-A2 pa idi unatrag kroz krug'],
+['Sklopnik zuji ili brunda','Prenizak napon svitka, prljavština između jezgre i kotve','Izmjeri napon pri privlačenju, očisti polove'],
+['Motor radi samo dok držiš START','Nema samodržanja','K1 13-14 mora biti paralelno sa S2'],
+['STOP ne zaustavlja motor','STOP spojen kao radni kontakt ili su kontakti K1 zavareni','S1 na 11-12; ohmmetrom provjeri glavne kontakte bez napona'],
+['Termički relej često isklapa','Preopterećenje, ispad faze, prenisko podešen, vruća okolina','Strujnim kliještima izmjeri struju u sve tri faze'],
+['Motor brunda i ne kreće','Ispad jedne faze ili kriv spoj u kutiji','Napon L1-L2, L2-L3, L1-L3 i osigurači Q1'],
+['Kod Y-Δ isklopi automat pri prebacivanju','Prekratko vrijeme zaleta ili nema pauze između K2 i K3','Produži K4T, provjeri blokadu 21-22'],
+['Motor se vrti u krivom smjeru','Redoslijed faza na dovodu','Zamijeni dvije faze na stezaljkama motora']];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+S('tb',f.map(r=>`<tr><td data-l="Simptom">${e(r[0])}</td><td data-l="Mogući uzrok">${e(r[1])}</td><td data-l="Što provjeriti">${e(r[2])}</td></tr>`).join(''));}
+}
+</script>
+</body>
+</html>
